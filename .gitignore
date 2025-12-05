@@ -1,15 +1,6 @@
 node_modules
-Dockerfile*
-docker-compose*
-.dockerignore
-.git
-.gitignore
-README.md
-LICENSE
-.vscode
-Makefile
-helm-charts
 .env
-.editorconfig
 .idea
+.vscode
+.DS_Store
 coverage*

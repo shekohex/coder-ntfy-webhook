@@ -34,11 +34,14 @@ export const server = Bun.serve({
       });
 
       if (!ntfyRes.ok) {
-        console.error("Ntfy error:", await ntfyRes.text());
-        return new Response("Error sending to Ntfy", { status: 502 });
+        const errorText = await ntfyRes.text();
+        console.error("Ntfy error:", errorText);
+        return new Response(errorText || "Error sending to Ntfy", { status: 502 });
       }
 
-      return new Response("OK");
+      const bodyText = await ntfyRes.text();
+      const contentType = ntfyRes.headers.get("content-type") ?? "text/plain";
+      return new Response(bodyText, { status: ntfyRes.status, headers: { "content-type": contentType } });
     } catch (e) {
       console.error(e);
       return new Response("Bad Request", { status: 400 });
