@@ -1,6 +1,6 @@
 # coder-ntfy-webhook
 
-Lightweight Bun server that receives Coder webhooks and forwards them to ntfy.
+Lightweight Bun server that receives Coder webhooks and forwards them to ntfy. Returns the ntfy response payload and status to the caller on success for easier debugging.
 
 ## Environment
 - `NTFY_URL` (default `https://ntfy.sh`)
@@ -39,4 +39,13 @@ services:
 ```
 
 ## Webhook
-Send Coder webhook payloads as POST to `/`; the server forwards to ntfy.
+- Endpoint: `POST /`
+- Body: Coder webhook JSON (per Coder docs)
+- Response: Proxies ntfy status/body when forwarding succeeds; returns 502 with ntfy error text on failure.
+
+## References
+- Coder webhook docs: https://coder.com/docs/latest/admin/monitoring/notifications#webhook
+- ntfy publish docs: https://docs.ntfy.sh/publish/
+
+## License
+MIT
