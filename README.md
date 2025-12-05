@@ -44,7 +44,7 @@ services:
 - Response: Proxies ntfy status/body when forwarding succeeds; returns 502 with ntfy error text on failure.
 
 ## References
-- Coder webhook docs: https://coder.com/docs/latest/admin/monitoring/notifications#webhook
+- Coder webhook docs: https://coder.com/docs/admin/monitoring/notifications#webhook
 - ntfy publish docs: https://docs.ntfy.sh/publish/
 
 ## License
